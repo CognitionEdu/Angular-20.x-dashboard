@@ -1,0 +1,73 @@
+<div class="dashboard-container">
+  <!-- Toolbar -->
+  <mat-toolbar class="dashboard-toolbar" *ngIf="!options.hideToolbar">
+    <!-- Widget Buttons -->
+    <div class="widget-buttons" *ngIf="options.widgetButtons">
+      <button 
+        mat-raised-button 
+        color="primary" 
+        *ngFor="let widgetDef of options.widgetDefinitions"
+        (click)="addWidget(widgetDef)"
+        class="widget-button">
+        {{ widgetDef.name }}
+      </button>
+    </div>
+    
+    <!-- Control Buttons -->
+    <div class="control-buttons">
+      <button mat-raised-button color="warn" (click)="resetToDefault()">
+        Default Widgets
+      </button>
+      <button mat-raised-button color="accent" (click)="clearWidgets()">
+        Clear
+      </button>
+    </div>
+  </mat-toolbar>
+
+  <!-- Prepend Widget Demo -->
+  <div class="prepend-demo">
+    <p>
+      <button 
+        type="button" 
+        (click)="prependWidget()" 
+        (keyup.enter)="prependWidget()"
+        style="background: none; border: none; cursor: pointer; color: blue; text-decoration: underline; padding: 0;">
+        Click here
+      </button> 
+      to add new widget to beginning of dashboard. This demonstrates the prependWidget function.
+    </p>
+  </div>
+
+  <!-- Dashboard Widget Area -->
+  <div 
+    class="dashboard-widget-area"
+    cdkDropList
+    (cdkDropListDropped)="onDrop($event)">
+    
+    <div 
+      *ngFor="let widget of widgets" 
+      class="widget-container"
+      cdkDrag
+      [ngStyle]="widget.containerStyle">
+      
+      <mat-card class="widget-card">
+        <mat-card-header class="widget-header">
+          <mat-card-title class="widget-title">
+            {{ widget.title }}
+            <span class="widget-name" *ngIf="!options.hideWidgetName">{{ widget.name }}</span>
+          </mat-card-title>
+          <div class="widget-actions">
+            <button mat-icon-button (click)="removeWidget(widget)" *ngIf="!options.hideWidgetClose">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+        </mat-card-header>
+        <mat-card-content class="widget-content" [ngStyle]="widget.contentStyle">
+          <div class="placeholder-content">
+            {{ widget.name }} widget content
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
